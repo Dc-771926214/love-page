@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+	<title>给你的告白</title>
+	<link href="https://fonts.googleapis.com/css2?family=ZCOOL+XiaoWei&family=Noto+Serif+SC:wght@400;700&display=swap" rel="stylesheet">
+	<style>
+		:root{
+			--bg1:#ffdde1;
+			--bg2:#ee9ca7;
+			--card:#ffffffee;
+			--txt:#3a2a2a;
+			--pink:#ff4d6d;
+			--pink-dark:#d43b57;
+			--shadow:0 20px 60px rgba(0,0,0,.15);
+		}
+		*{box-sizing:border-box}
+		html,body{height:100%}
+		body{
+			margin:0;
+			color:var(--txt);
+			font-family:"Noto Serif SC","ZCOOL XiaoWei",system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,"Microsoft Yahei",sans-serif;
+			background: radial-gradient(1200px 800px at 20% -10%, #fff6f7 0%, transparent 60%),
+			            radial-gradient(1000px 600px at 120% 110%, #ffe8ec 0%, transparent 60%),
+			            linear-gradient(135deg,var(--bg1),var(--bg2));
+			overflow-x:hidden;
+		}
+		.hearts{
+			position:fixed; inset:0; pointer-events:none; z-index:0; overflow:hidden;
+		}
+		.heart{
+			position:absolute;
+			width:14px; height:14px;
+			background:var(--pink);
+			transform:rotate(45deg);
+			opacity:.75;
+			animation: floatUp linear forwards;
+			filter: drop-shadow(0 6px 10px rgba(255,77,109,.4));
+		}
+		.heart::before,.heart::after{
+			content:"";
+			position:absolute;
+			width:14px;height:14px;background:var(--pink);
+			border-radius:50%;
+		}
+		.heart::before{left:-7px; top:0}
+		.heart::after{left:0; top:-7px}
+		@keyframes floatUp{
+			from{transform:translateY(0) rotate(45deg) scale(.8); opacity:.0}
+			10%{opacity:.85}
+			90%{opacity:.85}
+			to{transform:translateY(-120vh) rotate(45deg) scale(1.1); opacity:0}
+		}
+
+		.container{
+			min-height:100%;
+			display:grid;
+			place-items:center;
+			padding:40px 18px;
+			position:relative;
+			z-index:1;
+		}
+		.card{
+			width:min(720px,92vw);
+			background:var(--card);
+			border-radius:22px;
+			padding:28px 26px;
+			box-shadow:var(--shadow);
+			backdrop-filter: blur(6px);
+			border:1px solid rgba(255,255,255,.6);
+		}
+		.header{
+			display:flex; align-items:center; gap:14px; margin-bottom:8px;
+		}
+		.badge{
+			border-radius:999px;
+			background:linear-gradient(135deg,#fff0f3,#ffe5ea);
+			color:var(--pink-dark);
+			font-weight:700;
+			font-size:14px;
+			padding:8px 14px;
+			box-shadow: inset 0 0 0 1px rgba(255,77,109,.2);
+		}
+		h1{
+			margin:8px 0 16px;
+			font-size:32px;
+			line-height:1.25;
+			letter-spacing:.5px;
+		}
+		.message{
+			font-size:18px;
+			line-height:1.9;
+			opacity:.95;
+		}
+		.message strong{color:var(--pink-dark)}
+		.actions{
+			margin-top:26px;
+			display:flex; gap:12px; flex-wrap:wrap;
+		}
+		button{
+			appearance:none; border:none; cursor:pointer;
+			padding:12px 20px; border-radius:14px;
+			font-weight:700; font-size:16px;
+			transition:.2s ease;
+		}
+		.btn-yes{
+			background:linear-gradient(135deg,#ff6b8a,#ff4d6d);
+			color:#fff;
+			box-shadow:0 10px 20px rgba(255,77,109,.35);
+		}
+		.btn-yes:hover{transform:translateY(-2px) scale(1.02); filter:saturate(1.1)}
+		.btn-no{
+			background:#fff;
+			color:#333;
+			border:1px solid #eee;
+		}
+		.note{
+			margin-top:18px;
+			font-size:14px; color:#7a5a5a;
+		}
+		.hidden{
+			display:none;
+		}
+		.footer{
+			margin-top:22px; font-size:13px; color:#8a6a6a; text-align:center;
+		}
+		.answer{
+			margin-top:18px;
+			padding:14px 16px;
+			border-radius:14px;
+			background:linear-gradient(135deg,#fff8fa,#ffeef2);
+			border:1px solid #ffd6df;
+			color:#6a3a46;
+			display:none;
+		}
+		.sparkle{
+			animation:pop .26s ease-out;
+		}
+		@keyframes pop{
+			from{transform:scale(.9); opacity:.5}
+			to{transform:scale(1); opacity:1}
+		}
+		@media (min-width:720px){
+			.card{padding:34px 36px}
+			h1{font-size:36px}
+		}
+	</style>
+</head>
+<body>
+	<div class="hearts" id="hearts"></div>
+
+	<div class="container">
+		<div class="card" id="card">
+			<div class="header">
+				<span class="badge">写给你的小情书</span>
+			</div>
+			<h1>可以把你的<span style="color:#ff4d6d">今天</span>，交给我吗？</h1>
+
+			<p class="message" id="msg">
+				从遇见你的那一刻起，世界忽然有了温柔的滤镜。<br>
+				我想把春天的风、夏夜的月、秋日的云、冬天的第一杯奶茶，都给你。<br>
+				如果可以，<strong>我也想把我</strong>给你——
+				<span style="white-space:nowrap">做你的专属开心果，永远在。</span>
+			</p>
+
+			<div class="actions">
+				<button class="btn-yes" id="yes">好呀 ❤️</button>
+				<button class="btn-no" id="no">让我再想想…</button>
+			</div>
+
+			<div class="answer" id="answer"></div>
+
+			<p class="note">小提示：点点上面的按钮</p>
+			<div class="footer">— 来自一个认真又笨拙的人</div>
+		</div>
+	</div>
+
+	<script>
+		const hearts = document.getElementById('hearts');
+		const yesBtn = document.getElementById('yes');
+		const noBtn = document.getElementById('no');
+		const answerBox = document.getElementById('answer');
+		const card = document.getElementById('card');
+
+		function spawnHeart(){
+			const el = document.createElement('div');
+			el.className = 'heart';
+			const vw = Math.max(document.documentElement.clientWidth, window.innerWidth || 0);
+			const size = 10 + Math.random()*18;
+			const x = Math.random()*vw;
+			const delay = Math.random()*2;
+			const duration = 5 + Math.random()*5;
+
+			el.style.left = x + 'px';
+			el.style.bottom = '-30px';
+			el.style.width = size + 'px';
+			el.style.height = size + 'px';
+			el.style.animationDuration = duration + 's';
+			el.style.animationDelay = delay + 's';
+			el.style.opacity = .6 + Math.random()*.3;
+
+			hearts.appendChild(el);
+			setTimeout(()=> el.remove(), (delay+duration)*1000 + 500);
+		}
+		for(let i=0;i<28;i++){ spawnHeart() }
+		setInterval(()=> spawnHeart(), 520);
+
+		function celebrate(){
+			card.classList.add('sparkle');
+			setTimeout(()=> card.classList.remove('sparkle'), 300);
+			for(let i=0;i<20;i++){ setTimeout(spawnHeart, i*60) }
+		}
+
+		const noReplies = [
+			"不急，我可以等你一辈子。",
+			"那我再认真喜欢你一次。",
+			"给你点空间，但别忘了我在这儿。",
+			"想你想到词穷，还是：喜欢你。",
+			"那就先从吃饭开始？"
+		];
+		let noCount = 0;
+		noBtn.addEventListener('mouseenter', (e)=>{
+			// 让“拒绝”按钮小小地“躲开”
+			const rect = noBtn.getBoundingClientRect();
+			const vw = window.innerWidth, vh = window.innerHeight;
+			const nx = Math.random()*(vw-rect.width-40) + 20;
+			const ny = Math.random()*(vh-rect.height-40) + 20;
+			noBtn.style.position='fixed';
+			noBtn.style.left = nx+'px';
+			noBtn.style.top = ny+'px';
+		});
+
+		noBtn.addEventListener('click', ()=>{
+			noBtn.textContent = noReplies[noCount % noReplies.length];
+			noCount++;
+		});
+
+		yesBtn.addEventListener('click', ()=>{
+			celebrate();
+			answerBox.style.display='block';
+			const now = new Date();
+			const dateStr = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
+			answerBox.innerHTML = `太好了！从 <strong>2026年3月21号</strong> 起，你就是我的唯一了。<br>以后晴天是你，雨天也是你。🌈`;
+			yesBtn.disabled = true;
+			yesBtn.textContent = "我们在一起啦！";
+			noBtn.style.display = 'none';
+		});
+	</script>
+</body>
+</html>

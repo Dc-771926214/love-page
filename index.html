@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我喜欢你</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: "Microsoft Yahei", sans-serif;
+            background: #fdf6f8;
+            color: #333;
+            text-align: center;
+            padding: 60px 20px;
+            overflow-x: hidden;
+        }
+        .box {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            position: relative;
+            animation: fadeIn 1.2s ease;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        h1 {
+            font-size: 32px;
+            color: #e64f76;
+            margin-bottom: 20px;
+        }
+        .text {
+            font-size: 18px;
+            line-height: 1.8;
+            color: #555;
+            margin-bottom: 30px;
+        }
+        .heart {
+            color: #e64f76;
+            font-size: 24px;
+            animation: beat 1s infinite alternate;
+        }
+        @keyframes beat {
+            from { transform: scale(1); }
+            to { transform: scale(1.15); }
+        }
+        .btn {
+            display: inline-block;
+            padding: 14px 32px;
+            background: #e64f76;
+            color: white;
+            border-radius: 30px;
+            text-decoration: none;
+            font-size: 18px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        .btn:hover {
+            background: #d43b62;
+            transform: scale(1.05);
+        }
+        .footer {
+            margin-top: 40px;
+            font-size: 14px;
+            color: #999;
+        }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h1>有句话，我想认真对你说</h1>
+        <div class="text">
+            我不知道怎么用很华丽的语言表达<br>
+            但和你相处的每一刻都很开心<br>
+            会忍不住在意你、想你、惦记你<br>
+            慢慢发现，我好像真的喜欢上你了
+        </div>
+        <div class="text">
+            我不是一时兴起<br>
+            是认真地、慢慢地、越来越喜欢你
+        </div>
+        <div class="heart">♥</div>
+        <br><br>
+        <a class="btn" href="fyd.html">
+            点开，是我的心意
+        </a>
+    </div>
+    <div class="footer">
+        送给我最在意的人
+    </div>
+</body>
+</html>
